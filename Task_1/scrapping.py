@@ -5,8 +5,13 @@ import pandas as pd
 # URL
 url = "http://books.toscrape.com/"
 
-# Send request
-response = requests.get(url)
+# Send request with error handling
+try:
+    response = requests.get(url, timeout=10)
+    response.raise_for_status()
+except requests.exceptions.RequestException as e:
+    print(f"Error fetching the website: {e}")
+    exit()
 soup = BeautifulSoup(response.text, "html.parser")
 
 # Lists to store data

@@ -1,7 +1,13 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
-df = pd.read_csv("../books_data.csv")
+import os
+
+# Get the directory where this script is located
+script_dir = os.path.dirname(os.path.abspath(__file__))
+csv_path = os.path.join(script_dir, "books_data.csv")
+
+df = pd.read_csv(csv_path)
 print(df.head())
 print(df.info())
 print(df.describe())
@@ -21,14 +27,14 @@ plt.title("Price Distribution")
 plt.xlabel("Price")
 plt.ylabel("Count")
 plt.savefig("price_distribution.png")
-plt.close()
+plt.show()
 
 sns.countplot(x="Rating", data=df)
 plt.title("Rating Distribution")
 plt.savefig("rating_distribution.png")
-plt.close()
+plt.show()
 
 sns.boxplot(x="Rating", y="Price", data=df)
 plt.title("Price vs Rating")
 plt.savefig("price_vs_rating.png")
-plt.close()
+plt.show()
